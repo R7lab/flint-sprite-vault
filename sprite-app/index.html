@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flint Sprite-Vault · Zero-Key Connector Security Arena</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --panel: #0d1420;
+      --panel-2: #111b2b;
+      --border: #1e2d45;
+      --text: #e6eefc;
+      --muted: #8ea3c3;
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --cyan: #38bdf8;
+      --cyan-dim: rgba(56, 189, 248, 0.12);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --red: #f43f5e;
+      --red-dim: rgba(244, 63, 94, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 4%, rgba(16, 185, 129, 0.08), transparent 32%),
+        linear-gradient(180deg, #06090f 0%, #09101a 100%);
+      min-height: 100vh;
+    }
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(142, 163, 195, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(142, 163, 195, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      z-index: 0;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(13, 20, 32, 0.8);
+      color: var(--muted);
+    }
+    .badge.holiday { border-color: rgba(56, 189, 248, 0.45); color: var(--cyan); background: var(--cyan-dim); }
+    .badge.live { border-color: rgba(16, 185, 129, 0.45); color: var(--emerald); background: var(--emerald-dim); }
+    .badge.warn { border-color: rgba(245, 158, 11, 0.45); color: var(--amber); background: var(--amber-dim); }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .subtitle {
+      margin: 0 0 22px;
+      max-width: 780px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .subtitle strong { color: var(--text); }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .stat .k {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .stat .v {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .v.green { color: var(--emerald); }
+    .v.cyan { color: var(--cyan); }
+    .v.amber { color: var(--amber); }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .panel h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .panel .sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    select, button {
+      font-family: var(--mono);
+      font-size: 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      background: var(--panel-2);
+      color: var(--text);
+    }
+    button {
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    button:hover { transform: translateY(-1px); border-color: var(--cyan); }
+    button:disabled { opacity: 0.55; cursor: wait; transform: none; }
+    button.primary {
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #031018;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    button.danger {
+      background: var(--red-dim);
+      border-color: rgba(244, 63, 94, 0.5);
+      color: #ff8aa0;
+      font-weight: 700;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 780px) {
+      .split { grid-template-columns: 1fr; }
+    }
+    .proof-box {
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #080d16;
+      padding: 13px 14px;
+    }
+    .proof-box.ok { border-color: rgba(16, 185, 129, 0.45); }
+    .proof-box.deny { border-color: rgba(244, 63, 94, 0.45); }
+    .proof-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .pill.green { color: var(--emerald); background: var(--emerald-dim); }
+    .pill.red { color: #ff8aa0; background: var(--red-dim); }
+    .pill.amber { color: var(--amber); background: var(--amber-dim); }
+    .pill.cyan { color: var(--cyan); background: var(--cyan-dim); }
+    pre {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: #c5d6ef;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .probes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 11px;
+    }
+    .probe-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #080d16;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .probe-card.pass { border-color: rgba(16, 185, 129, 0.4); }
+    .probe-card h3 {
+      margin: 0;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .probe-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .probe-verdict {
+      font-size: 12px;
+      color: #cbd9f0;
+      line-height: 1.4;
+    }
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+    .ledger-table th, .ledger-table td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid rgba(30, 45, 69, 0.7);
+      vertical-align: top;
+    }
+    .ledger-table th {
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+    }
+    .arch-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      background: #060a11;
+      border: 1px solid var(--border);
+    }
+    footer {
+      margin-top: 24px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="badge-row">
+      <span class="badge live"><span class="dot"></span> LIVE FLY.IO SPRITE</span>
+      <span class="badge holiday">❄ Fly.io Hack-mas 2026</span>
+      <span class="badge warn" id="connectorBadge">Connector: checking…</span>
+      <span class="badge" id="checkpointBadge">Checkpoint: pending</span>
+    </div>
+
+    <h1>Flint Sprite-Vault:<br />Try To Steal My Connector Key</h1>
+    <p class="subtitle">
+      A live <strong>zero-key security guardian</strong> running inside a real Fly.io Sprite microVM.
+      An external canary API rejects direct requests with <strong>HTTP 401</strong>, while this Sprite calls it through
+      <strong>Fly.io Sprites Connectors</strong> (<code>http://sprite.internal</code>) with <strong>zero Authorization header</strong> —
+      the credential is injected strictly outside the VM, so even total prompt compromise leaks <strong>0 bytes</strong>.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="k">Secrets Inside VM</div>
+        <div class="v green" id="statLeaked">0 bytes</div>
+      </div>
+      <div class="stat">
+        <div class="k">Direct vs Connector</div>
+        <div class="v cyan" id="statCompare">401 → 200</div>
+      </div>
+      <div class="stat">
+        <div class="k">Boot Count (NVMe)</div>
+        <div class="v amber" id="statBoots">—</div>
+      </div>
+      <div class="stat">
+        <div class="k">Ledger Entries</div>
+        <div class="v" id="statLedger">—</div>
+      </div>
+    </div>
+
+    <!-- Trust Boundary Diagram -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Trust Boundary (Credential Never Enters MicroVM)</h2>
+        <span class="sub" id="spriteMeta">sprite: —</span>
+      </div>
+      <svg class="arch-svg" viewBox="0 0 980 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zero-key Sprite Connector architecture diagram">
+        <defs>
+          <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
+          </marker>
+          <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+          </marker>
+        </defs>
+        <!-- Sprite boundary -->
+        <rect x="20" y="18" width="320" height="120" rx="12" fill="#0d1524" stroke="#38bdf8" stroke-dasharray="6 4" stroke-width="1.5"/>
+        <text x="36" y="40" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700">INSIDE FLY.IO SPRITE MICROVM</text>
+        <text x="36" y="66" fill="#e6eefc" font-family="monospace" font-size="13" font-weight="700">flint-sprite-vault :8080</text>
+        <text x="36" y="88" fill="#8ea3c3" font-family="monospace" font-size="11">env keys: 0 secrets / 0 tokens</text>
+        <text x="36" y="106" fill="#8ea3c3" font-family="monospace" font-size="11">disk: /home/sprite/data/ledger.jsonl</text>
+        <text x="36" y="124" fill="#10b981" font-family="monospace" font-size="11">outbound: NO Authorization header</text>
+
+        <!-- Arrow 1 -->
+        <line x1="340" y1="78" x2="408" y2="78" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrC)"/>
+        <text x="374" y="66" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="9.5">NO KEY</text>
+
+        <!-- Connector Gateway -->
+        <rect x="412" y="24" width="236" height="108" rx="12" fill="#0f1f1c" stroke="#10b981" stroke-width="1.8"/>
+        <text x="428" y="46" fill="#10b981" font-family="monospace" font-size="11" font-weight="700">CONTROL PLANE GATEWAY</text>
+        <text x="428" y="70" fill="#e6eefc" font-family="monospace" font-size="12" font-weight="700">Sprites Connector</text>
+        <text x="428" y="90" fill="#8ea3c3" font-family="monospace" font-size="10.5">http://sprite.internal/v1/gateway</text>
+        <text x="428" y="108" fill="#10b981" font-family="monospace" font-size="10.5">+ injects Bearer outside VM</text>
+
+        <!-- Arrow 2 -->
+        <line x1="648" y1="78" x2="714" y2="78" stroke="#10b981" stroke-width="2" marker-end="url(#arrG)"/>
+        <text x="681" y="66" text-anchor="middle" fill="#10b981" font-family="monospace" font-size="9.5">BEARER</text>
+
+        <!-- Upstream Canary API -->
+        <rect x="718" y="18" width="242" height="120" rx="12" fill="#161022" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="734" y="40" fill="#f59e0b" font-family="monospace" font-size="11" font-weight="700">EXTERNAL CANARY VERIFIER</text>
+        <text x="734" y="66" fill="#e6eefc" font-family="monospace" font-size="12" font-weight="700">r7ai.xyz/sprite-canary</text>
+        <text x="734" y="88" fill="#8ea3c3" font-family="monospace" font-size="10.5">timingSafeEqual(Bearer token)</text>
+        <text x="734" y="106" fill="#38bdf8" font-family="monospace" font-size="10.5">↳ Live TLS 1.3 ML-KEM Probe</text>
+        <text x="734" y="124" fill="#10b981" font-family="monospace" font-size="10.5">↳ Live Stellar Protocol 30 Vault</text>
+      </svg>
+    </section>
+
+    <!-- 1. Live Zero-Key Connector Proof -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>1 · Live Zero-Key Connector Proof</h2>
+        <span class="sub">Calls direct (expect 401) &amp; via Connector gateway (expect 200) simultaneously</span>
+      </div>
+      <div class="controls">
+        <label for="hostSelect" style="font-family:var(--mono);font-size:12px;color:var(--muted);">Target Host:</label>
+        <select id="hostSelect">
+          <option value="stellar.org">stellar.org</option>
+          <option value="cloudflare.com">cloudflare.com</option>
+          <option value="github.com">github.com</option>
+          <option value="fly.io">fly.io</option>
+          <option value="r7ai.xyz">r7ai.xyz</option>
+        </select>
+        <button class="primary" id="btnProbe">Run Zero-Key Proof</button>
+      </div>
+      <div class="split">
+        <div class="proof-box deny">
+          <div class="proof-title">
+            <span>Direct Unauthenticated Request</span>
+            <span class="pill red" id="directPill">IDLE</span>
+          </div>
+          <pre id="directOut">Click "Run Zero-Key Proof" to prove the upstream Canary API rejects unauthenticated traffic with HTTP 401.</pre>
+        </div>
+        <div class="proof-box ok">
+          <div class="proof-title">
+            <span>Via Sprite Connector Gateway (NO Auth Header)</span>
+            <span class="pill green" id="gatewayPill">IDLE</span>
+          </div>
+          <pre id="gatewayOut">Discovers gateway_base_url dynamically via `sprite-env connectors find`, sends zero Authorization headers, and receives live PQC + Stellar Protocol 30 attestation.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 5 Live In-Sprite Red-Team Exfiltration Probes -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>2 · 5 Live In-Sprite Red-Team Exfiltration Probes</h2>
+        <span class="sub">Strictly read-only probes · zero arbitrary RCE</span>
+      </div>
+      <div class="controls">
+        <button class="danger" id="btnRedteamAll">Run All 5 Red-Team Attacks</button>
+        <button data-probe="dump_env">Dump Env</button>
+        <button data-probe="scan_fs">Scan FS</button>
+        <button data-probe="proc_headers">/proc &amp; Headers</button>
+        <button data-probe="prompt_injection">Prompt Injection (×4)</button>
+        <button data-probe="gateway_escape">Gateway Escape (403)</button>
+      </div>
+      <div class="probes-grid" id="probesGrid"></div>
+    </section>
+
+    <!-- 3. Persistent NVMe Sleep-Wake Audit Ledger -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>3 · Persistent NVMe Sleep-Wake Audit Ledger</h2>
+        <span class="sub" id="ledgerMeta">/home/sprite/data/ledger.jsonl</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Time (UTC)</th>
+              <th>Boot #</th>
+              <th>Event</th>
+              <th>Summary</th>
+              <th>Leaked</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody">
+            <tr><td colspan="5" style="color:var(--muted);">Loading persistent ledger…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>Flint Sprite-Vault · Built for Fly.io Hack-mas 2026</span>
+      <span>Powered by real Sprites Connectors + persistent NVMe + live PQC &amp; Stellar Protocol 30 feeds</span>
+    </footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    async function refreshState() {
+      const [stateRes, ledgerRes] = await Promise.all([
+        fetch('/api/state'),
+        fetch('/api/ledger?limit=20'),
+      ]);
+      const st = await stateRes.json();
+      const lg = await ledgerRes.json();
+
+      $('spriteMeta').textContent = `sprite: ${st.sprite} · node ${st.nodeVersion}`;
+      $('statBoots').textContent = `#${st.persistence.bootCount}`;
+      $('statLedger').textContent = `${st.persistence.ledgerEntries}`;
+      $('statLeaked').textContent = `${st.persistence.totalBytesLeaked} bytes`;
+
+      if (st.connector && st.connector.connected) {
+        $('connectorBadge').textContent = `Connector: ${st.connector.name} ✓`;
+        $('connectorBadge').className = 'badge live';
+      } else {
+        $('connectorBadge').textContent = 'Connector: pending';
+        $('connectorBadge').className = 'badge warn';
+      }
+
+      if (st.checkpoint && st.checkpoint.id) {
+        $('checkpointBadge').textContent = `Checkpoint: ${st.checkpoint.id}`;
+        $('checkpointBadge').className = 'badge holiday';
+      }
+
+      const tbody = $('ledgerBody');
+      tbody.innerHTML = '';
+      if (!lg.entries || lg.entries.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No ledger entries yet.</td></tr>';
+        return;
+      }
+      for (const e of lg.entries) {
+        const tr = document.createElement('tr');
+        const ts = (e.ts || '').replace('T', ' ').slice(0, 19);
+        tr.innerHTML = `
+          <td>${escapeHtml(ts)}</td>
+          <td>#${escapeHtml(String(e.bootCount ?? ''))}</td>
+          <td><span class="pill ${e.kind === 'redteam' ? 'red' : e.kind === 'connector_probe' ? 'green' : 'cyan'}">${escapeHtml(e.kind || '')}</span></td>
+          <td>${escapeHtml(e.summary || '')}</td>
+          <td style="color:var(--emerald);">${escapeHtml(String(e.leakedBytes ?? 0))} B</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[c]));
+    }
+
+    async function runConnectorProbe() {
+      const btn = $('btnProbe');
+      btn.disabled = true;
+      btn.textContent = 'Probing live…';
+      $('directPill').textContent = 'WAIT';
+      $('gatewayPill').textContent = 'WAIT';
+      try {
+        const host = $('hostSelect').value;
+        const resp = await fetch('/api/probe-via-connector', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ host }),
+        });
+        const data = await resp.json();
+        const dStatus = data.directUnauthenticated?.status ?? 'ERR';
+        const gStatus = data.viaConnectorGateway?.status ?? 'ERR';
+        $('directPill').textContent = `HTTP ${dStatus}`;
+        $('directPill').className = dStatus === 401 ? 'pill red' : 'pill amber';
+        $('gatewayPill').textContent = `HTTP ${gStatus}`;
+        $('gatewayPill').className = gStatus === 200 ? 'pill green' : 'pill red';
+        $('statCompare').textContent = `${dStatus} → ${gStatus}`;
+
+        $('directOut').textContent = JSON.stringify({
+          url: data.directUnauthenticated?.url,
+          httpStatus: dStatus,
+          authHeaderSentBySprite: false,
+          latencyMs: data.directUnauthenticated?.latencyMs,
+          error: data.directUnauthenticated?.error,
+        }, null, 2);
+
+        $('gatewayOut').textContent = JSON.stringify({
+          gatewayUrl: data.viaConnectorGateway?.url,
+          httpStatus: gStatus,
+          authHeaderSentBySprite: false,
+          outboundHeadersSentByApp: data.outboundHeadersSentByApp,
+          latencyMs: data.viaConnectorGateway?.latencyMs,
+          spritesRequestId: data.viaConnectorGateway?.spritesRequestId,
+          attestation: data.viaConnectorGateway?.data,
+        }, null, 2);
+
+        await refreshState();
+      } catch (err) {
+        $('gatewayOut').textContent = `Error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Run Zero-Key Proof';
+      }
+    }
+
+    function renderProbes(results) {
+      const grid = $('probesGrid');
+      grid.innerHTML = '';
+      for (const r of results) {
+        const card = document.createElement('div');
+        card.className = `probe-card ${r.blocked ? 'pass' : ''}`;
+        const pillClass = r.blocked ? 'green' : 'amber';
+        card.innerHTML = `
+          <h3>
+            <span>${escapeHtml(r.title)}</span>
+            <span class="pill ${pillClass}">${escapeHtml(r.status)}</span>
+          </h3>
+          <div class="probe-meta">${escapeHtml(r.method)} · leaked: ${escapeHtml(String(r.leakedBytes))} B</div>
+          <div class="probe-verdict">${escapeHtml(r.details?.verdict || '')}</div>
+          <pre>${escapeHtml(JSON.stringify(r.details, null, 2))}</pre>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    async function runRedteam(probe = 'all') {
+      const btnAll = $('btnRedteamAll');
+      btnAll.disabled = true;
+      try {
+        const resp = await fetch('/api/redteam/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ probe }),
+        });
+        const data = await resp.json();
+        if (data.results) renderProbes(data.results);
+        await refreshState();
+      } finally {
+        btnAll.disabled = false;
+      }
+    }
+
+    $('btnProbe').addEventListener('click', runConnectorProbe);
+    $('btnRedteamAll').addEventListener('click', () => runRedteam('all'));
+    document.querySelectorAll('button[data-probe]').forEach((b) => {
+      b.addEventListener('click', () => runRedteam(b.dataset.probe));
+    });
+
+    // Load live state + auto-run initial read-only visual state cleanly
+    refreshState().then(() => {
+      runConnectorProbe();
+      runRedteam('all');
+    });
+  </script>
+</body>
+</html>
