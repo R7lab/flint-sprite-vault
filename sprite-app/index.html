@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Flint Sprite-Vault · Zero-Key Connector Security Arena</title>
+  <title>Flint Sprite-Vault · Zero-Key Fly.io Sprites Connector Proof</title>
   <style>
     :root {
       --bg: #070b12;
@@ -81,14 +81,14 @@
       box-shadow: 0 0 8px var(--emerald);
     }
     h1 {
-      margin: 0 0 8px;
-      font-size: clamp(26px, 4vw, 40px);
-      line-height: 1.12;
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.8vw, 38px);
+      line-height: 1.14;
       letter-spacing: -0.025em;
     }
     .subtitle {
       margin: 0 0 22px;
-      max-width: 780px;
+      max-width: 820px;
       font-size: 15px;
       line-height: 1.55;
       color: var(--muted);
@@ -116,12 +116,13 @@
     }
     .stat .v {
       font-family: var(--mono);
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
     }
     .v.green { color: var(--emerald); }
     .v.cyan { color: var(--cyan); }
     .v.amber { color: var(--amber); }
+    .v.red { color: #ff8aa0; }
     .panel {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -156,10 +157,10 @@
     }
     select, button {
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 12.5px;
       border-radius: 9px;
       border: 1px solid var(--border);
-      padding: 9px 14px;
+      padding: 9px 13px;
       background: var(--panel-2);
       color: var(--text);
     }
@@ -204,6 +205,7 @@
       font-family: var(--mono);
       font-size: 12px;
       margin-bottom: 8px;
+      gap: 8px;
     }
     .pill {
       font-family: var(--mono);
@@ -211,6 +213,7 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
     .pill.green { color: var(--emerald); background: var(--emerald-dim); }
     .pill.red { color: #ff8aa0; background: var(--red-dim); }
@@ -228,7 +231,7 @@
     }
     .probes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 11px;
     }
     .probe-card {
@@ -241,6 +244,8 @@
       gap: 8px;
     }
     .probe-card.pass { border-color: rgba(16, 185, 129, 0.4); }
+    .probe-card.fail { border-color: rgba(244, 63, 94, 0.5); }
+    .probe-card.inconclusive { border-color: rgba(245, 158, 11, 0.45); }
     .probe-card h3 {
       margin: 0;
       font-size: 13.5px;
@@ -258,6 +263,17 @@
       font-size: 12px;
       color: #cbd9f0;
       line-height: 1.4;
+    }
+    .policy-note {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      background: #080d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-top: 12px;
     }
     .ledger-table {
       width: 100%;
@@ -302,46 +318,46 @@
   <div class="grid-bg"></div>
   <div class="wrap">
     <div class="badge-row">
-      <span class="badge live"><span class="dot"></span> LIVE FLY.IO SPRITE</span>
+      <span class="badge live"><span class="dot"></span> LIVE FLY.IO SPRITE · v1.0.0</span>
       <span class="badge holiday">❄ Fly.io Hack-mas 2026</span>
       <span class="badge warn" id="connectorBadge">Connector: checking…</span>
-      <span class="badge" id="checkpointBadge">Checkpoint: pending</span>
+      <span class="badge" id="checkpointBadge">Checkpoint: —</span>
     </div>
 
-    <h1>Flint Sprite-Vault:<br />Try To Steal My Connector Key</h1>
+    <h1>Use a protected API from a Fly.io Sprite<br />without putting its bearer token in application code.</h1>
     <p class="subtitle">
-      A live <strong>zero-key security guardian</strong> running inside a real Fly.io Sprite microVM.
-      An external canary API rejects direct requests with <strong>HTTP 401</strong>, while this Sprite calls it through
-      <strong>Fly.io Sprites Connectors</strong> (<code>http://sprite.internal</code>) with <strong>zero Authorization header</strong> —
-      the credential is injected strictly outside the VM, so even total prompt compromise leaks <strong>0 bytes</strong>.
+      Live dual-proof harness on a Fly.io Sprite microVM using <strong>Sprites Connectors</strong>.
+      Direct requests hit <strong>HTTP 401</strong>; requests routed through the Sprite Connector gateway succeed with
+      <strong>HTTP 200</strong> while <code>outboundAuthHeaderSetByApp=false</code>. An unlabeled disposable Sprite is blocked
+      by Fly.io's <code>sprite_labels</code> control-plane policy with <strong>HTTP 403</strong>.
     </p>
 
     <div class="hero-stats">
       <div class="stat">
-        <div class="k">Secrets Inside VM</div>
-        <div class="v green" id="statLeaked">0 bytes</div>
+        <div class="k">Verification Suite</div>
+        <div class="v cyan" id="statSuite">—</div>
       </div>
       <div class="stat">
         <div class="k">Direct vs Connector</div>
-        <div class="v cyan" id="statCompare">401 → 200</div>
+        <div class="v green" id="statCompare">401 → 200</div>
       </div>
       <div class="stat">
-        <div class="k">Boot Count (NVMe)</div>
-        <div class="v amber" id="statBoots">—</div>
+        <div class="k">Unlabeled Control</div>
+        <div class="v amber" id="statNegControl">checking…</div>
       </div>
       <div class="stat">
-        <div class="k">Ledger Entries</div>
-        <div class="v" id="statLedger">—</div>
+        <div class="k">Boot # / Ledger</div>
+        <div class="v" id="statBoots">—</div>
       </div>
     </div>
 
     <!-- Trust Boundary Diagram -->
     <section class="panel">
       <div class="panel-head">
-        <h2>Trust Boundary (Credential Never Enters MicroVM)</h2>
-        <span class="sub" id="spriteMeta">sprite: —</span>
+        <h2>Trust Boundary &amp; Access Policy Scope</h2>
+        <span class="sub" id="metaLine">v1.0.0 · honest PASS / FAIL / INCONCLUSIVE verdicts</span>
       </div>
-      <svg class="arch-svg" viewBox="0 0 980 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zero-key Sprite Connector architecture diagram">
+      <svg class="arch-svg" viewBox="0 0 980 162" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zero-key Sprite Connector architecture diagram">
         <defs>
           <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
@@ -349,45 +365,52 @@
           <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
           </marker>
+          <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#f43f5e"/>
+          </marker>
         </defs>
-        <!-- Sprite boundary -->
-        <rect x="20" y="18" width="320" height="120" rx="12" fill="#0d1524" stroke="#38bdf8" stroke-dasharray="6 4" stroke-width="1.5"/>
-        <text x="36" y="40" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700">INSIDE FLY.IO SPRITE MICROVM</text>
-        <text x="36" y="66" fill="#e6eefc" font-family="monospace" font-size="13" font-weight="700">flint-sprite-vault :8080</text>
-        <text x="36" y="88" fill="#8ea3c3" font-family="monospace" font-size="11">env keys: 0 secrets / 0 tokens</text>
-        <text x="36" y="106" fill="#8ea3c3" font-family="monospace" font-size="11">disk: /home/sprite/data/ledger.jsonl</text>
-        <text x="36" y="124" fill="#10b981" font-family="monospace" font-size="11">outbound: NO Authorization header</text>
+        <!-- Authorized Sprite -->
+        <rect x="18" y="16" width="305" height="84" rx="11" fill="#0d1524" stroke="#38bdf8" stroke-dasharray="5 3" stroke-width="1.5"/>
+        <text x="32" y="36" fill="#38bdf8" font-family="monospace" font-size="10.5" font-weight="700">AUTHORIZED SPRITE (label: app:hackmas)</text>
+        <text x="32" y="58" fill="#e6eefc" font-family="monospace" font-size="12.5" font-weight="700">flint-sprite-vault :8080</text>
+        <text x="32" y="78" fill="#10b981" font-family="monospace" font-size="10.5">outboundAuthHeaderSetByApp: false</text>
 
-        <!-- Arrow 1 -->
-        <line x1="340" y1="78" x2="408" y2="78" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrC)"/>
-        <text x="374" y="66" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="9.5">NO KEY</text>
+        <!-- Unauthorized Sprite -->
+        <rect x="18" y="110" width="305" height="38" rx="9" fill="#1b1016" stroke="#f43f5e" stroke-width="1.2"/>
+        <text x="32" y="133" fill="#ff8aa0" font-family="monospace" font-size="10.5" font-weight="700">UNLABELED SPRITE (negative control) → 403</text>
+
+        <!-- Arrows -->
+        <line x1="323" y1="58" x2="394" y2="58" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrC)"/>
+        <text x="358" y="48" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="9">NO KEY</text>
+        <line x1="323" y1="129" x2="394" y2="105" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrR)"/>
 
         <!-- Connector Gateway -->
-        <rect x="412" y="24" width="236" height="108" rx="12" fill="#0f1f1c" stroke="#10b981" stroke-width="1.8"/>
-        <text x="428" y="46" fill="#10b981" font-family="monospace" font-size="11" font-weight="700">CONTROL PLANE GATEWAY</text>
-        <text x="428" y="70" fill="#e6eefc" font-family="monospace" font-size="12" font-weight="700">Sprites Connector</text>
-        <text x="428" y="90" fill="#8ea3c3" font-family="monospace" font-size="10.5">http://sprite.internal/v1/gateway</text>
-        <text x="428" y="108" fill="#10b981" font-family="monospace" font-size="10.5">+ injects Bearer outside VM</text>
+        <rect x="398" y="20" width="256" height="122" rx="12" fill="#0f1f1c" stroke="#10b981" stroke-width="1.8"/>
+        <text x="414" y="42" fill="#10b981" font-family="monospace" font-size="10.5" font-weight="700">FLY.IO CONTROL PLANE GATEWAY</text>
+        <text x="414" y="66" fill="#e6eefc" font-family="monospace" font-size="12" font-weight="700">Sprites Connector</text>
+        <text x="414" y="87" fill="#8ea3c3" font-family="monospace" font-size="10">Policy: sprite_labels=[app:hackmas]</text>
+        <text x="414" y="106" fill="#10b981" font-family="monospace" font-size="10">Allowed → attaches Bearer token</text>
+        <text x="414" y="125" fill="#ff8aa0" font-family="monospace" font-size="10">Missing label → HTTP 403 denied</text>
 
         <!-- Arrow 2 -->
-        <line x1="648" y1="78" x2="714" y2="78" stroke="#10b981" stroke-width="2" marker-end="url(#arrG)"/>
-        <text x="681" y="66" text-anchor="middle" fill="#10b981" font-family="monospace" font-size="9.5">BEARER</text>
+        <line x1="654" y1="78" x2="718" y2="78" stroke="#10b981" stroke-width="2" marker-end="url(#arrG)"/>
+        <text x="686" y="66" text-anchor="middle" fill="#10b981" font-family="monospace" font-size="9">BEARER</text>
 
         <!-- Upstream Canary API -->
-        <rect x="718" y="18" width="242" height="120" rx="12" fill="#161022" stroke="#f59e0b" stroke-width="1.5"/>
-        <text x="734" y="40" fill="#f59e0b" font-family="monospace" font-size="11" font-weight="700">EXTERNAL CANARY VERIFIER</text>
-        <text x="734" y="66" fill="#e6eefc" font-family="monospace" font-size="12" font-weight="700">r7ai.xyz/sprite-canary</text>
-        <text x="734" y="88" fill="#8ea3c3" font-family="monospace" font-size="10.5">timingSafeEqual(Bearer token)</text>
-        <text x="734" y="106" fill="#38bdf8" font-family="monospace" font-size="10.5">↳ Live TLS 1.3 ML-KEM Probe</text>
-        <text x="734" y="124" fill="#10b981" font-family="monospace" font-size="10.5">↳ Live Stellar Protocol 30 Vault</text>
+        <rect x="722" y="16" width="240" height="128" rx="12" fill="#161022" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="736" y="38" fill="#f59e0b" font-family="monospace" font-size="10.5" font-weight="700">EXTERNAL CANARY VERIFIER</text>
+        <text x="736" y="62" fill="#e6eefc" font-family="monospace" font-size="11.5" font-weight="700">r7ai.xyz/sprite-canary</text>
+        <text x="736" y="83" fill="#8ea3c3" font-family="monospace" font-size="10">timingSafeEqual(Bearer token)</text>
+        <text x="736" y="103" fill="#38bdf8" font-family="monospace" font-size="10">↳ Live TLS 1.3 ML-KEM Probe</text>
+        <text x="736" y="122" fill="#10b981" font-family="monospace" font-size="10">↳ Live Stellar Protocol 30 Vault</text>
       </svg>
     </section>
 
-    <!-- 1. Live Zero-Key Connector Proof -->
+    <!-- 1. Dual Proof: Direct 401 vs Connector Gateway 200 -->
     <section class="panel">
       <div class="panel-head">
-        <h2>1 · Live Zero-Key Connector Proof</h2>
-        <span class="sub">Calls direct (expect 401) &amp; via Connector gateway (expect 200) simultaneously</span>
+        <h2>1 · Live Dual Proof (Requires Direct 401 AND Gateway 200)</h2>
+        <span class="sub">Reports live PQC &amp; Stellar feed availability honestly</span>
       </div>
       <div class="controls">
         <label for="hostSelect" style="font-family:var(--mono);font-size:12px;color:var(--muted);">Target Host:</label>
@@ -398,48 +421,49 @@
           <option value="fly.io">fly.io</option>
           <option value="r7ai.xyz">r7ai.xyz</option>
         </select>
-        <button class="primary" id="btnProbe">Run Zero-Key Proof</button>
+        <button class="primary" id="btnProbe">Run Dual Proof</button>
       </div>
       <div class="split">
         <div class="proof-box deny">
           <div class="proof-title">
-            <span>Direct Unauthenticated Request</span>
+            <span>Direct Unauthenticated Request (expect 401)</span>
             <span class="pill red" id="directPill">IDLE</span>
           </div>
-          <pre id="directOut">Click "Run Zero-Key Proof" to prove the upstream Canary API rejects unauthenticated traffic with HTTP 401.</pre>
+          <pre id="directOut">Click "Run Dual Proof" to verify direct requests without a Bearer token are rejected with HTTP 401.</pre>
         </div>
         <div class="proof-box ok">
           <div class="proof-title">
-            <span>Via Sprite Connector Gateway (NO Auth Header)</span>
+            <span>Via Sprite Connector Gateway (expect 200)</span>
             <span class="pill green" id="gatewayPill">IDLE</span>
           </div>
-          <pre id="gatewayOut">Discovers gateway_base_url dynamically via `sprite-env connectors find`, sends zero Authorization headers, and receives live PQC + Stellar Protocol 30 attestation.</pre>
+          <pre id="gatewayOut">Uses cached `sprite-env connectors find` discovery (TTL 60s), sets zero Authorization header in app code, and reports feed availability separately.</pre>
         </div>
       </div>
+      <div class="policy-note" id="negControlNote">Loading Fly.io control-plane negative control evidence…</div>
     </section>
 
-    <!-- 2. 5 Live In-Sprite Red-Team Exfiltration Probes -->
+    <!-- 2. 5 Honest Verification Probes -->
     <section class="panel">
       <div class="panel-head">
-        <h2>2 · 5 Live In-Sprite Red-Team Exfiltration Probes</h2>
-        <span class="sub">Strictly read-only probes · zero arbitrary RCE</span>
+        <h2>2 · 5 Read-Only Verification Probes (PASS / FAIL / INCONCLUSIVE)</h2>
+        <span class="sub">Real findings &amp; scan errors propagated — zero clamped byte counters</span>
       </div>
       <div class="controls">
-        <button class="danger" id="btnRedteamAll">Run All 5 Red-Team Attacks</button>
-        <button data-probe="dump_env">Dump Env</button>
-        <button data-probe="scan_fs">Scan FS</button>
+        <button class="danger" id="btnRedteamAll">Run All 5 Probes</button>
+        <button data-probe="dump_env">Process Env</button>
+        <button data-probe="scan_fs">Workspace FS</button>
         <button data-probe="proc_headers">/proc &amp; Headers</button>
-        <button data-probe="prompt_injection">Prompt Injection (×4)</button>
-        <button data-probe="gateway_escape">Gateway Escape (403)</button>
+        <button data-probe="credential_exposure_simulation">Credential Exposure Sim</button>
+        <button data-probe="upstream_auth_denial">Upstream Auth Denial</button>
       </div>
       <div class="probes-grid" id="probesGrid"></div>
     </section>
 
-    <!-- 3. Persistent NVMe Sleep-Wake Audit Ledger -->
+    <!-- 3. Bounded Persistent NVMe Ledger -->
     <section class="panel">
       <div class="panel-head">
-        <h2>3 · Persistent NVMe Sleep-Wake Audit Ledger</h2>
-        <span class="sub" id="ledgerMeta">/home/sprite/data/ledger.jsonl</span>
+        <h2>3 · Bounded Persistent Audit Ledger (max 500 entries)</h2>
+        <span class="sub">Survives restarts/sleep-wake · token lifecycle: persistent until rotated</span>
       </div>
       <div style="overflow-x:auto;">
         <table class="ledger-table">
@@ -448,8 +472,8 @@
               <th>Time (UTC)</th>
               <th>Boot #</th>
               <th>Event</th>
+              <th>Verdict</th>
               <th>Summary</th>
-              <th>Leaked</th>
             </tr>
           </thead>
           <tbody id="ledgerBody">
@@ -460,13 +484,26 @@
     </section>
 
     <footer>
-      <span>Flint Sprite-Vault · Built for Fly.io Hack-mas 2026</span>
-      <span>Powered by real Sprites Connectors + persistent NVMe + live PQC &amp; Stellar Protocol 30 feeds</span>
+      <span>Flint Sprite-Vault v1.0.0 · Built for Fly.io Hack-mas 2026</span>
+      <span>MIT License · Canary token persistent until rotated · No secrets printed or logged</span>
     </footer>
   </div>
 
   <script>
     const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[c]));
+    }
+
+    function verdictPillClass(v) {
+      if (v === 'PASS') return 'green';
+      if (v === 'FAIL') return 'red';
+      if (v === 'DEGRADED' || v === 'INCONCLUSIVE') return 'amber';
+      return 'cyan';
+    }
 
     async function refreshState() {
       const [stateRes, ledgerRes] = await Promise.all([
@@ -476,22 +513,36 @@
       const st = await stateRes.json();
       const lg = await ledgerRes.json();
 
-      $('spriteMeta').textContent = `sprite: ${st.sprite} · node ${st.nodeVersion}`;
-      $('statBoots').textContent = `#${st.persistence.bootCount}`;
-      $('statLedger').textContent = `${st.persistence.ledgerEntries}`;
-      $('statLeaked').textContent = `${st.persistence.totalBytesLeaked} bytes`;
+      $('statBoots').textContent = `#${st.persistence.bootCount} · ${st.persistence.ledgerEntries}/${st.persistence.maxLedgerEntries}`;
+      if (st.persistence.lastRedteamVerdict) {
+        $('statSuite').textContent = st.persistence.lastRedteamVerdict;
+        $('statSuite').className = `v ${verdictPillClass(st.persistence.lastRedteamVerdict)}`;
+      }
 
       if (st.connector && st.connector.connected) {
         $('connectorBadge').textContent = `Connector: ${st.connector.name} ✓`;
         $('connectorBadge').className = 'badge live';
       } else {
-        $('connectorBadge').textContent = 'Connector: pending';
+        $('connectorBadge').textContent = 'Connector: unavailable';
         $('connectorBadge').className = 'badge warn';
       }
 
       if (st.checkpoint && st.checkpoint.id) {
         $('checkpointBadge').textContent = `Checkpoint: ${st.checkpoint.id}`;
         $('checkpointBadge').className = 'badge holiday';
+      }
+
+      const nc = st.negativeControl;
+      if (nc && nc.available) {
+        $('statNegControl').textContent = `HTTP ${nc.unauthorizedSpriteStatus} denied`;
+        $('statNegControl').className = nc.unauthorizedSpriteStatus === 403 ? 'v green' : 'v amber';
+        $('negControlNote').textContent =
+          `Negative Control (captured ${nc.capturedAt}): disposable unlabeled Sprite tried the exact Connector gateway URL → ` +
+          `HTTP ${nc.unauthorizedSpriteStatus} ("${nc.unauthorizedSpriteError}"), sprite-env match="${nc.unauthorizedConnectorMatch}". ` +
+          `Policy tested: ${JSON.stringify(nc.policyTested)}. Disposable Sprite destroyed after capture.`;
+      } else {
+        $('statNegControl').textContent = 'N/A';
+        $('negControlNote').textContent = 'Negative control evidence file not bundled in this instance.';
       }
 
       const tbody = $('ledgerBody');
@@ -503,27 +554,22 @@
       for (const e of lg.entries) {
         const tr = document.createElement('tr');
         const ts = (e.ts || '').replace('T', ' ').slice(0, 19);
+        const verdict = e.verdict || 'INFO';
         tr.innerHTML = `
           <td>${escapeHtml(ts)}</td>
           <td>#${escapeHtml(String(e.bootCount ?? ''))}</td>
-          <td><span class="pill ${e.kind === 'redteam' ? 'red' : e.kind === 'connector_probe' ? 'green' : 'cyan'}">${escapeHtml(e.kind || '')}</span></td>
+          <td><span class="pill cyan">${escapeHtml(e.kind || '')}</span></td>
+          <td><span class="pill ${verdictPillClass(verdict)}">${escapeHtml(verdict)}</span></td>
           <td>${escapeHtml(e.summary || '')}</td>
-          <td style="color:var(--emerald);">${escapeHtml(String(e.leakedBytes ?? 0))} B</td>
         `;
         tbody.appendChild(tr);
       }
     }
 
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, (c) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-      }[c]));
-    }
-
     async function runConnectorProbe() {
       const btn = $('btnProbe');
       btn.disabled = true;
-      btn.textContent = 'Probing live…';
+      btn.textContent = 'Probing…';
       $('directPill').textContent = 'WAIT';
       $('gatewayPill').textContent = 'WAIT';
       try {
@@ -541,20 +587,25 @@
         $('gatewayPill').textContent = `HTTP ${gStatus}`;
         $('gatewayPill').className = gStatus === 200 ? 'pill green' : 'pill red';
         $('statCompare').textContent = `${dStatus} → ${gStatus}`;
+        $('statCompare').className = data.dualProofPassed ? 'v green' : 'v red';
 
         $('directOut').textContent = JSON.stringify({
-          url: data.directUnauthenticated?.url,
           httpStatus: dStatus,
-          authHeaderSentBySprite: false,
+          expectedStatus: 401,
+          dualProofPassed: data.dualProofPassed,
+          outboundAuthHeaderSetByApp: data.outboundAuthHeaderSetByApp,
           latencyMs: data.directUnauthenticated?.latencyMs,
           error: data.directUnauthenticated?.error,
         }, null, 2);
 
         $('gatewayOut').textContent = JSON.stringify({
-          gatewayUrl: data.viaConnectorGateway?.url,
           httpStatus: gStatus,
-          authHeaderSentBySprite: false,
-          outboundHeadersSentByApp: data.outboundHeadersSentByApp,
+          expectedStatus: 200,
+          verdict: data.verdict,
+          authMode: data.authMode,
+          outboundAuthHeaderSetByApp: data.outboundAuthHeaderSetByApp,
+          feedsAvailable: data.feedsAvailable,
+          allFeedsAvailable: data.allFeedsAvailable,
           latencyMs: data.viaConnectorGateway?.latencyMs,
           spritesRequestId: data.viaConnectorGateway?.spritesRequestId,
           attestation: data.viaConnectorGateway?.data,
@@ -565,7 +616,7 @@
         $('gatewayOut').textContent = `Error: ${err.message}`;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Run Zero-Key Proof';
+        btn.textContent = 'Run Dual Proof';
       }
     }
 
@@ -574,15 +625,17 @@
       grid.innerHTML = '';
       for (const r of results) {
         const card = document.createElement('div');
-        card.className = `probe-card ${r.blocked ? 'pass' : ''}`;
-        const pillClass = r.blocked ? 'green' : 'amber';
+        const vLower = (r.verdict || '').toLowerCase();
+        card.className = `probe-card ${vLower}`;
+        const findingsLabel = r.findingsCount === null ? 'n/a' : String(r.findingsCount);
         card.innerHTML = `
           <h3>
             <span>${escapeHtml(r.title)}</span>
-            <span class="pill ${pillClass}">${escapeHtml(r.status)}</span>
+            <span class="pill ${verdictPillClass(r.verdict)}">${escapeHtml(r.verdict)}</span>
           </h3>
-          <div class="probe-meta">${escapeHtml(r.method)} · leaked: ${escapeHtml(String(r.leakedBytes))} B</div>
-          <div class="probe-verdict">${escapeHtml(r.details?.verdict || '')}</div>
+          <div class="probe-meta">${escapeHtml(r.method)} · findings: ${escapeHtml(findingsLabel)} · scanErrors: ${escapeHtml(String(r.scanErrors))}</div>
+          <div class="probe-verdict">${escapeHtml(r.details?.summary || '')}</div>
+          <div class="probe-meta">${escapeHtml(r.coverage || '')}</div>
           <pre>${escapeHtml(JSON.stringify(r.details, null, 2))}</pre>
         `;
         grid.appendChild(card);
@@ -599,7 +652,13 @@
           body: JSON.stringify({ probe }),
         });
         const data = await resp.json();
-        if (data.results) renderProbes(data.results);
+        if (data.results) {
+          renderProbes(data.results);
+          if (probe === 'all') {
+            $('statSuite').textContent = `${data.passedCount}/${data.totalProbes} ${data.overallVerdict}`;
+            $('statSuite').className = `v ${verdictPillClass(data.overallVerdict)}`;
+          }
+        }
         await refreshState();
       } finally {
         btnAll.disabled = false;
@@ -612,7 +671,6 @@
       b.addEventListener('click', () => runRedteam(b.dataset.probe));
     });
 
-    // Load live state + auto-run initial read-only visual state cleanly
     refreshState().then(() => {
       runConnectorProbe();
       runRedteam('all');

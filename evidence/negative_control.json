@@ -1,0 +1,43 @@
+{
+  "capturedAt": "2026-12-29T19:33:23Z",
+  "policyTested": {
+    "sprite_labels": [
+      "app:hackmas"
+    ]
+  },
+  "connectorId": "rvMRHbd0AVosJKRitTMGhg",
+  "connectorName": "flint-canary-audit",
+  "authorizedSprite": {
+    "name": "flint-sprite-vault",
+    "labels": [
+      "app:hackmas"
+    ],
+    "connectorFindMatch": "connected",
+    "directUnauthHttpStatus": 401,
+    "gatewayHttpStatus": 200
+  },
+  "unlabeledSprite": {
+    "name": "flint-sprite-unlabeled",
+    "disposable": true,
+    "destroyedAfterCapture": true,
+    "labelsObserved": "(none)",
+    "flyctlInfoConnectorLine": "flint-canary-audit   custom_api     denied: sprite is missing required labels: app:hackmas",
+    "connectorsListNote": "sprite-env connectors list does not accept --json flag in this image; connector denial verified via flyctl sprites info, sprite-env connectors find, and direct gateway HTTP call.",
+    "connectorFind": {
+      "candidates": [],
+      "connector": null,
+      "match": "none",
+      "next_step": "No connector matches flint-canary-audit. Send the user to https://fly.io/dashboard/godric7719-gmail-com/sprites/connectors/new?type=custom_api&sprite=flint-sprite-unlabeled to set up Custom API. Give them the API's base URL and the header the credential belongs in. Never ask them to paste the credential into this sprite.",
+      "query": "flint-canary-audit"
+    },
+    "gatewayAttempt": {
+      "url": "http://sprite.internal/v1/gateway/custom_api/rvMRHbd0AVosJKRitTMGhg/api/audit-brief?host=stellar.org",
+      "authHeaderSent": false,
+      "httpStatus": 403,
+      "responseBody": {
+        "error": "sprite is missing required labels: app:hackmas"
+      }
+    }
+  },
+  "conclusion": "Unlabeled Sprite denied at Fly.io control plane (HTTP 403)"
+}

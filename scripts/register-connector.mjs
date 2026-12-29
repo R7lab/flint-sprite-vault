@@ -74,7 +74,7 @@ const createPayload = {
   auth_method: 'header',
   auth_header_prefix: 'Bearer',
   test_url: 'https://r7ai.xyz/sprite-canary/api/audit-brief?host=stellar.org',
-  description: 'Flint Sprite-Vault zero-key canary attestation API (Hack-mas 2026). Holds ephemeral Bearer token outside Sprite.',
+  description: 'Flint Sprite-Vault zero-key canary attestation API (Hack-mas 2026). Holds Bearer token (persistent until rotated) outside Sprite.',
   access_policy: {
     sprite_labels: ['app:hackmas'],
   },
